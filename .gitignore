@@ -1,0 +1,35 @@
+.DS_Store
+.env
+.env.local
+.env.*.local
+/node_modules/
+
+# React Router
+/.react-router/
+/build/
+/dist/
+
+# Database files
+/data/*.db
+/data/*.sqlite
+/data/*.sqlite3
+
+# IDE
+/.vscode/
+/.idea/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Cache
+.cache/
+.temp/
+
+# Coverage
+coverage/
+.nyc_output/
+
+# OS
+Thumbs.db
