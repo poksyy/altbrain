@@ -247,6 +247,147 @@ header {
 .build-step-desc { font: 400 10px/1.3 var(--sans); color: var(--text-4); margin-top: 3px; }
 .build-arr  { font-size: 14px; color: var(--border-strong); padding: 0 8px; flex-shrink: 0; }
 
+/* ═══════════════════════════════════════
+   DATABASE SCHEMA DIAGRAM
+═══════════════════════════════════════ */
+.erd { display: flex; flex-direction: column; gap: 24px; }
+
+.erd-legend {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  padding: 10px 14px; background: #F8FAFC;
+  border: 1px solid var(--border); border-radius: 6px;
+}
+.erd-legend-item { display: flex; align-items: center; gap: 5px; font: 400 10.5px/1 var(--sans); color: var(--text-3); }
+.erd-badge { font: 600 9px/1 var(--mono); padding: 2px 5px; border-radius: 3px; }
+.erd-badge.pk { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+.erd-badge.fk { background: #EDE9FE; color: #5B21B6; border: 1px solid #DDD6FE; }
+.erd-badge.col { background: #F1F5F9; color: #475569; border: 1px solid var(--border); }
+
+/* Storage split */
+.erd-storage-split {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+.erd-store {
+  border: 2px solid var(--store-color, var(--border));
+  background: var(--store-bg, #FAFAFA);
+  border-radius: 10px; padding: 16px;
+}
+.erd-store-title {
+  font: 700 10px/1 var(--sans); letter-spacing: 1.4px; text-transform: uppercase;
+  color: var(--store-color); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 6px;
+}
+.erd-store-icon { font-size: 14px; }
+.erd-store.sqlite { --store-color: #047857; --store-bg: #F0FDF4; }
+.erd-store.files  { --store-color: #1D4ED8; --store-bg: #EFF6FF; }
+
+/* Table cards */
+.erd-tables { display: flex; flex-direction: column; gap: 10px; }
+.erd-table {
+  background: #fff; border: 1.5px solid var(--border);
+  border-radius: 7px; overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.erd-table-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 7px 12px;
+  background: var(--th-color, #F8FAFC);
+  border-bottom: 1.5px solid var(--border);
+}
+.erd-table-name { font: 700 12px/1 var(--mono); color: var(--text-1); }
+.erd-table-note { font: 400 10px/1 var(--sans); color: var(--text-4); }
+.erd-cols { display: flex; flex-direction: column; }
+.erd-col {
+  display: grid; grid-template-columns: 28px 1fr auto;
+  align-items: center; gap: 8px;
+  padding: 5px 12px; border-bottom: 1px solid #F1F5F9;
+  font: 400 10.5px/1 var(--mono);
+}
+.erd-col:last-child { border-bottom: none; }
+.erd-col-name { color: var(--text-2); }
+.erd-col-type { color: var(--text-4); font-size: 9.5px; }
+.erd-col-ref  { font: 400 9px/1 var(--mono); color: #7C3AED; background: #F5F3FF; padding: 1px 5px; border-radius: 3px; }
+
+/* Relation section */
+.erd-rel-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+}
+.erd-rel-card {
+  background: #fff; border: 1px solid var(--border);
+  border-radius: 7px; padding: 10px 14px;
+}
+.erd-rel-type {
+  font: 600 9px/1 var(--sans); letter-spacing: 1.2px; text-transform: uppercase;
+  color: var(--rel-color, var(--text-4)); margin-bottom: 5px;
+}
+.erd-rel-line {
+  display: flex; align-items: center; gap: 6px;
+  font: 500 11px/1 var(--mono); color: var(--text-2);
+}
+.erd-rel-arrow { color: var(--rel-color); font-size: 13px; }
+.erd-rel-card.one-many  { --rel-color: #059669; }
+.erd-rel-card.many-many { --rel-color: #7C3AED; }
+.erd-rel-card.self      { --rel-color: #D97706; }
+.erd-rel-card.one-one   { --rel-color: #2563EB; }
+.erd-rel-note { font: 400 10px/1.4 var(--sans); color: var(--text-4); margin-top: 5px; }
+
+/* File card */
+.erd-file-card {
+  background: #fff; border: 1.5px solid var(--border);
+  border-radius: 7px; overflow: hidden;
+}
+.erd-file-header {
+  padding: 7px 12px; background: #EFF6FF;
+  border-bottom: 1.5px solid #BFDBFE;
+  display: flex; align-items: center; gap: 8px;
+}
+.erd-file-name { font: 700 12px/1 var(--mono); color: #1D4ED8; }
+.erd-file-note { font: 400 10px/1 var(--sans); color: #60A5FA; margin-left: auto; }
+.erd-file-cols { padding: 8px 12px; display: flex; flex-direction: column; gap: 4px; }
+.erd-file-col  { font: 400 10.5px/1 var(--mono); color: var(--text-3); }
+.erd-file-col span { color: var(--text-4); }
+
+/* ═══════════════════════════════════════
+   ERD CANVAS (visual table diagram)
+═══════════════════════════════════════ */
+.erd-canvas {
+  position: relative; min-height: 720px; min-width: 900px;
+  overflow-x: auto; background: #F1F5F9;
+  border-radius: 0 0 12px 12px; padding: 20px;
+}
+.etbl {
+  position: absolute; background: #fff;
+  border: 1.5px solid rgba(0,0,0,0.14);
+  border-radius: 7px; overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+  z-index: 1;
+}
+.etbl-head {
+  padding: 8px 11px; color: #fff;
+  font: 700 11px/1 var(--mono); letter-spacing: 0.5px;
+}
+.etbl-col {
+  display: grid; grid-template-columns: 26px 1fr auto;
+  gap: 5px; align-items: center;
+  padding: 5px 11px; border-bottom: 1px solid #F1F5F9;
+  font: 400 10.5px/1 var(--mono);
+}
+.etbl-col:last-child { border-bottom: none; }
+.epk {
+  font: 700 8px/1 var(--mono); background: #FEF3C7;
+  color: #92400E; border: 1px solid #FDE68A;
+  padding: 1px 4px; border-radius: 3px; white-space: nowrap;
+}
+.efk {
+  font: 700 8px/1 var(--mono); background: #EDE9FE;
+  color: #5B21B6; border: 1px solid #DDD6FE;
+  padding: 1px 4px; border-radius: 3px; white-space: nowrap;
+}
+.espc { display: block; width: 22px; }
+.ecn  { color: #1E293B; white-space: nowrap; }
+.ect  { color: #94A3B8; font-size: 9.5px; white-space: nowrap; }
+
 /* ── Utilities ───────────────────────── */
 .gap-sm { height: 8px; }
 .section-title {
@@ -269,7 +410,7 @@ header {
       </div>
     </div>
     <div class="doc-meta">
-      Version 1.0 · Phase 1/6<br>
+      Version 1.1 · Phase 2/6<br>
       React Router 7 · SQLite · Docker · NAS
     </div>
   </header>
@@ -278,6 +419,7 @@ header {
   <div class="tab-bar">
     <button class="tab-btn active" data-tab="system">System Architecture</button>
     <button class="tab-btn" data-tab="deploy">Infrastructure &amp; Deployment</button>
+    <button class="tab-btn" data-tab="schema">Database Schema</button>
   </div>
 
   <!-- ════════════════════════════════════
@@ -477,15 +619,23 @@ header {
           <div class="zone-body">
 
             <div class="card-row">
-              <div class="card card-wide">
+              <div class="card card-fill">
                 <div class="card-name">SQLite — altbrain.db</div>
-                <div class="card-desc">Embedded database · single file · zero server configuration</div>
+                <div class="card-desc">Index + structured data · single file · zero server config</div>
                 <div class="pill-row">
                   <span class="pill">WAL mode</span>
                   <span class="pill">FTS5 full-text search</span>
                   <span class="pill">JSON columns</span>
                   <span class="pill">/app/data/altbrain.db</span>
-                  <span class="pill">backup = copy the .db file</span>
+                </div>
+              </div>
+              <div class="card card-fill">
+                <div class="card-name">Markdown files — notes/</div>
+                <div class="card-desc">Source of truth for page content · one .md per page</div>
+                <div class="pill-row">
+                  <span class="pill">Obsidian-compatible</span>
+                  <span class="pill">/app/notes/{id}.md</span>
+                  <span class="pill">human-readable</span>
                 </div>
               </div>
             </div>
@@ -494,8 +644,8 @@ header {
             <div class="card-row">
               <div class="card">
                 <div class="card-name">pages</div>
-                <div class="card-desc">Pages, notes, habits</div>
-                <div class="card-meta">content: text (Markdown) · type · metadata: json · parent_id</div>
+                <div class="card-desc">Page metadata — content lives in .md file</div>
+                <div class="card-meta">filepath · title · type · metadata: json · parent_id</div>
               </div>
               <div class="card">
                 <div class="card-name">workspaces</div>
@@ -590,6 +740,11 @@ header {
                   <span class="vol-host">/volume1/altbrain/data</span>
                 </div>
                 <div class="vol-row">
+                  <span class="vol-ct">/app/notes</span>
+                  <span class="vol-arrow">→</span>
+                  <span class="vol-host">/volume1/altbrain/notes</span>
+                </div>
+                <div class="vol-row">
                   <span class="vol-ct">/app/uploads</span>
                   <span class="vol-arrow">→</span>
                   <span class="vol-host">/volume1/altbrain/uploads</span>
@@ -604,6 +759,8 @@ header {
               <div class="tree">
                 <div class="tree-row">📁 <span>data/</span></div>
                 <div class="tree-row i">🗄 <span class="tree-name">altbrain.db</span> <span class="tree-badge">SQLite · WAL · FTS5</span></div>
+                <div class="tree-row">📁 <span>notes/</span></div>
+                <div class="tree-row i">📝 <span class="tree-name">{page-id}.md</span> <span class="tree-badge">Markdown · source of truth</span></div>
                 <div class="tree-row">📁 <span>uploads/</span></div>
                 <div class="tree-row i">📎 <span class="tree-name">*.jpg · *.pdf · ...</span> <span class="tree-badge">page attachments</span></div>
               </div>
@@ -652,6 +809,291 @@ header {
     </div><!-- /diagram-wrap -->
   </div><!-- /diagram-deploy -->
 
+  <!-- ════════════════════════════════════
+       DIAGRAM 3 — DATABASE SCHEMA (ERD)
+  ════════════════════════════════════ -->
+  <div class="diagram" id="diagram-schema">
+    <div class="diagram-wrap" style="padding:0;overflow:hidden;">
+      <div class="erd-canvas" id="erd-canvas">
+        <svg id="erd-svg" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0;"></svg>
+
+        <!-- workspaces -->
+        <div class="etbl" id="etbl-workspaces" style="top:40px;left:20px;width:190px;">
+          <div class="etbl-head" style="background:#047857;">workspaces</div>
+          <div class="etbl-col" id="r-ws-id"><span class="epk">PK</span><span class="ecn">id</span><span class="ect">text</span></div>
+          <div class="etbl-col"><span class="espc"></span><span class="ecn">name</span><span class="ect">text NN</span></div>
+          <div class="etbl-col"><span class="espc"></span><span class="ecn">icon</span><span class="ect">text</span></div>
+          <div class="etbl-col"><span class="espc"></span><span class="ecn">created_at</span><span class="ect">timestamp</span></div>
+        </div>
+
+        <!-- pages (central table) -->
+        <div class="etbl" id="etbl-pages" style="top:40px;left:280px;width:255px;">
+          <div class="etbl-head" style="background:#1D4ED8;">pages</div>
+          <div class="etbl-col" id="r-pg-id"><span class="epk">PK</span><span class="ecn">id</span><span class="ect">text</span></div>
+          <div class="etbl-col" id="r-pg-wsid"><span class="efk">FK</span><span class="ecn">workspace_id</span><span class="ect">→ workspaces</span></div>
+          <div class="etbl-col" id="r-pg-pid"><span class="efk">FK</span><span class="ecn">parent_id</span><span class="ect">→ pages (self)</span></div>
+          <div class="etbl-col"><span class="espc"></span><span class="ecn">title</span><span class="ect">text NN</span></div>
+          <div class="etbl-col"><span class="espc"></span><span class="ecn">filepath</span><span class="ect">text NN · .md path</span></div>
+          <div class="etbl-col"><span class="espc"></span><span class="ecn">type</span><span class="ect">note|db|habit|todo</span></div>
+          <div class="etbl-col"><span class="espc"></span><span class="ecn">metadata</span><span class="ect">json</span></div>
+          <div class="etbl-col"><span class="espc"></span><span class="ecn">created_at · updated_at</span><span class="ect">timestamp</span></div>
+        </div>
+
+        <!-- databases -->
+        <div class="etbl" id="etbl-databases" style="top:40px;left:620px;width:220px;">
+          <div class="etbl-head" style="background:#7C3AED;">databases</div>
+          <div class="etbl-col" id="r-db-id"><span class="epk">PK</span><span class="ecn">id</span><span class="ect">text</span></div>
+          <div class="etbl-col" id="r-db-pgid"><span class="efk">FK</span><span class="ecn">page_id</span><span class="ect">→ pages</span></div>
+          <div class="etbl-col"><span class="espc"></span><span class="ecn">schema</span><span class="ect">json · column defs</span></div>
+        </div>
+
+        <!-- database_records -->
+        <div class="etbl" id="etbl-dbrecords" style="top:270px;left:620px;width:220px;">
+          <div class="etbl-head" style="background:#6D28D9;">database_records</div>
+          <div class="etbl-col" id="r-dbr-id"><span class="epk">PK</span><span class="ecn">id</span><span class="ect">text</span></div>
+          <div class="etbl-col" id="r-dbr-dbid"><span class="efk">FK</span><span class="ecn">database_id</span><span class="ect">→ databases</span></div>
+          <div class="etbl-col"><span class="espc"></span><span class="ecn">data</span><span class="ect">json · row values</span></div>
+          <div class="etbl-col"><span class="espc"></span><span class="ecn">created_at</span><span class="ect">timestamp</span></div>
+        </div>
+
+        <!-- attachments -->
+        <div class="etbl" id="etbl-attachments" style="top:490px;left:20px;width:225px;">
+          <div class="etbl-head" style="background:#0369A1;">attachments</div>
+          <div class="etbl-col" id="r-att-id"><span class="epk">PK</span><span class="ecn">id</span><span class="ect">text</span></div>
+          <div class="etbl-col" id="r-att-pgid"><span class="efk">FK</span><span class="ecn">page_id</span><span class="ect">→ pages</span></div>
+          <div class="etbl-col"><span class="espc"></span><span class="ecn">filename · filepath</span><span class="ect">text NN</span></div>
+          <div class="etbl-col"><span class="espc"></span><span class="ecn">mime_type</span><span class="ect">text NN</span></div>
+          <div class="etbl-col"><span class="espc"></span><span class="ecn">size</span><span class="ect">integer (bytes)</span></div>
+          <div class="etbl-col"><span class="espc"></span><span class="ecn">created_at</span><span class="ect">timestamp</span></div>
+        </div>
+
+        <!-- page_tags (junction) -->
+        <div class="etbl" id="etbl-pagetags" style="top:510px;left:320px;width:190px;">
+          <div class="etbl-head" style="background:#D97706;">page_tags <span style="font-weight:400;font-size:9px;opacity:0.75;">(junction)</span></div>
+          <div class="etbl-col" id="r-pt-pgid"><span class="efk">FK</span><span class="ecn">page_id</span><span class="ect">→ pages</span></div>
+          <div class="etbl-col" id="r-pt-tgid"><span class="efk">FK</span><span class="ecn">tag_id</span><span class="ect">→ tags</span></div>
+        </div>
+
+        <!-- tags -->
+        <div class="etbl" id="etbl-tags" style="top:510px;left:590px;width:185px;">
+          <div class="etbl-head" style="background:#DC2626;">tags</div>
+          <div class="etbl-col" id="r-tg-id"><span class="epk">PK</span><span class="ecn">id</span><span class="ect">text</span></div>
+          <div class="etbl-col"><span class="espc"></span><span class="ecn">name</span><span class="ect">text NN</span></div>
+          <div class="etbl-col"><span class="espc"></span><span class="ecn">color</span><span class="ect">text</span></div>
+        </div>
+
+        <!-- filesystem note -->
+        <div style="position:absolute;top:270px;left:20px;width:190px;
+                    background:#EFF6FF;border:1.5px dashed #93C5FD;border-radius:7px;padding:10px 11px;">
+          <div style="font:700 9px/1 var(--mono);color:#1D4ED8;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px;">📁 notes/{id}.md</div>
+          <div style="font:400 10px/1.5 var(--sans);color:#3B82F6;">Content source of truth.<br>Referenced via<br><code style="font:500 9.5px/1 var(--mono);">pages.filepath</code></div>
+        </div>
+
+      </div><!-- /erd-canvas -->
+
+      <div class="erd" style="display:none;">
+
+        <!-- Legend -->
+        <div class="erd-legend">
+          <div class="erd-legend-item"><span class="erd-badge pk">PK</span> Primary Key</div>
+          <div class="erd-legend-item"><span class="erd-badge fk">FK</span> Foreign Key</div>
+          <div class="erd-legend-item"><span class="erd-badge col">col</span> Column</div>
+          <div class="erd-legend-item" style="margin-left:auto;font-style:italic;color:var(--text-4)">Source of truth: .md files on disk · SQLite = index + structured data</div>
+        </div>
+
+        <!-- Storage split -->
+        <div class="erd-storage-split">
+
+          <!-- SQLite side -->
+          <div class="erd-store sqlite">
+            <div class="erd-store-title"><span class="erd-store-icon">🗄</span> SQLite — altbrain.db</div>
+            <div class="erd-tables">
+
+              <!-- workspaces -->
+              <div class="erd-table">
+                <div class="erd-table-header" style="--th-color:#F0FDF4;">
+                  <span class="erd-table-name">workspaces</span>
+                  <span class="erd-table-note">top-level grouping</span>
+                </div>
+                <div class="erd-cols">
+                  <div class="erd-col"><span class="erd-badge pk">PK</span><span class="erd-col-name">id</span><span class="erd-col-type">text</span></div>
+                  <div class="erd-col"><span></span><span class="erd-col-name">name</span><span class="erd-col-type">text NOT NULL</span></div>
+                  <div class="erd-col"><span></span><span class="erd-col-name">icon</span><span class="erd-col-type">text</span></div>
+                  <div class="erd-col"><span></span><span class="erd-col-name">created_at</span><span class="erd-col-type">timestamp</span></div>
+                </div>
+              </div>
+
+              <!-- pages -->
+              <div class="erd-table">
+                <div class="erd-table-header" style="--th-color:#F0FDF4;">
+                  <span class="erd-table-name">pages</span>
+                  <span class="erd-table-note">metadata only — content lives in .md</span>
+                </div>
+                <div class="erd-cols">
+                  <div class="erd-col"><span class="erd-badge pk">PK</span><span class="erd-col-name">id</span><span class="erd-col-type">text</span></div>
+                  <div class="erd-col"><span class="erd-badge fk">FK</span><span class="erd-col-name">workspace_id</span><span class="erd-col-ref">→ workspaces.id</span></div>
+                  <div class="erd-col"><span class="erd-badge fk">FK</span><span class="erd-col-name">parent_id</span><span class="erd-col-ref">→ pages.id (self)</span></div>
+                  <div class="erd-col"><span></span><span class="erd-col-name">title</span><span class="erd-col-type">text NOT NULL</span></div>
+                  <div class="erd-col"><span></span><span class="erd-col-name">filepath</span><span class="erd-col-type">text NOT NULL · path to .md</span></div>
+                  <div class="erd-col"><span></span><span class="erd-col-name">type</span><span class="erd-col-type">note | database | habit | todo</span></div>
+                  <div class="erd-col"><span></span><span class="erd-col-name">metadata</span><span class="erd-col-type">json</span></div>
+                  <div class="erd-col"><span></span><span class="erd-col-name">created_at · updated_at</span><span class="erd-col-type">timestamp</span></div>
+                </div>
+              </div>
+
+              <!-- tags + page_tags -->
+              <div class="erd-table">
+                <div class="erd-table-header" style="--th-color:#F0FDF4;">
+                  <span class="erd-table-name">tags</span>
+                  <span class="erd-table-note">global tag list</span>
+                </div>
+                <div class="erd-cols">
+                  <div class="erd-col"><span class="erd-badge pk">PK</span><span class="erd-col-name">id</span><span class="erd-col-type">text</span></div>
+                  <div class="erd-col"><span></span><span class="erd-col-name">name</span><span class="erd-col-type">text NOT NULL</span></div>
+                  <div class="erd-col"><span></span><span class="erd-col-name">color</span><span class="erd-col-type">text</span></div>
+                </div>
+              </div>
+
+              <div class="erd-table">
+                <div class="erd-table-header" style="--th-color:#F0FDF4;">
+                  <span class="erd-table-name">page_tags</span>
+                  <span class="erd-table-note">junction — pages ↔ tags (N:M)</span>
+                </div>
+                <div class="erd-cols">
+                  <div class="erd-col"><span class="erd-badge fk">FK</span><span class="erd-col-name">page_id</span><span class="erd-col-ref">→ pages.id</span></div>
+                  <div class="erd-col"><span class="erd-badge fk">FK</span><span class="erd-col-name">tag_id</span><span class="erd-col-ref">→ tags.id</span></div>
+                </div>
+              </div>
+
+              <!-- databases + records -->
+              <div class="erd-table">
+                <div class="erd-table-header" style="--th-color:#F0FDF4;">
+                  <span class="erd-table-name">databases</span>
+                  <span class="erd-table-note">custom DB embedded in a page</span>
+                </div>
+                <div class="erd-cols">
+                  <div class="erd-col"><span class="erd-badge pk">PK</span><span class="erd-col-name">id</span><span class="erd-col-type">text</span></div>
+                  <div class="erd-col"><span class="erd-badge fk">FK</span><span class="erd-col-name">page_id</span><span class="erd-col-ref">→ pages.id</span></div>
+                  <div class="erd-col"><span></span><span class="erd-col-name">schema</span><span class="erd-col-type">json — column definitions</span></div>
+                </div>
+              </div>
+
+              <div class="erd-table">
+                <div class="erd-table-header" style="--th-color:#F0FDF4;">
+                  <span class="erd-table-name">database_records</span>
+                  <span class="erd-table-note">rows of a custom DB</span>
+                </div>
+                <div class="erd-cols">
+                  <div class="erd-col"><span class="erd-badge pk">PK</span><span class="erd-col-name">id</span><span class="erd-col-type">text</span></div>
+                  <div class="erd-col"><span class="erd-badge fk">FK</span><span class="erd-col-name">database_id</span><span class="erd-col-ref">→ databases.id</span></div>
+                  <div class="erd-col"><span></span><span class="erd-col-name">data</span><span class="erd-col-type">json — row values</span></div>
+                  <div class="erd-col"><span></span><span class="erd-col-name">created_at</span><span class="erd-col-type">timestamp</span></div>
+                </div>
+              </div>
+
+              <!-- attachments -->
+              <div class="erd-table">
+                <div class="erd-table-header" style="--th-color:#F0FDF4;">
+                  <span class="erd-table-name">attachments</span>
+                  <span class="erd-table-note">metadata for files in /uploads</span>
+                </div>
+                <div class="erd-cols">
+                  <div class="erd-col"><span class="erd-badge pk">PK</span><span class="erd-col-name">id</span><span class="erd-col-type">text</span></div>
+                  <div class="erd-col"><span class="erd-badge fk">FK</span><span class="erd-col-name">page_id</span><span class="erd-col-ref">→ pages.id</span></div>
+                  <div class="erd-col"><span></span><span class="erd-col-name">filename · filepath · mime_type</span><span class="erd-col-type">text</span></div>
+                  <div class="erd-col"><span></span><span class="erd-col-name">size</span><span class="erd-col-type">integer (bytes)</span></div>
+                  <div class="erd-col"><span></span><span class="erd-col-name">created_at</span><span class="erd-col-type">timestamp</span></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Files side -->
+          <div class="erd-store files">
+            <div class="erd-store-title"><span class="erd-store-icon">📁</span> Filesystem — NAS /notes/</div>
+            <div class="erd-tables">
+
+              <div class="erd-file-card">
+                <div class="erd-file-header">
+                  <span class="erd-file-name">notes/{page-id}.md</span>
+                  <span class="erd-file-note">source of truth</span>
+                </div>
+                <div class="erd-file-cols">
+                  <div class="erd-file-col">— free-form Markdown content</div>
+                  <div class="erd-file-col">— headings, lists, code blocks</div>
+                  <div class="erd-file-col">— <span>{{database:id}}</span> embeds a DB table</div>
+                  <div class="erd-file-col">— <span>[[page-name]]</span> backlinks</div>
+                  <div class="erd-file-col">— read/written by the app on every save</div>
+                </div>
+              </div>
+
+              <div class="erd-file-card" style="margin-top:10px;">
+                <div class="erd-file-header">
+                  <span class="erd-file-name">uploads/{attachment-id}.*</span>
+                  <span class="erd-file-note">binary files</span>
+                </div>
+                <div class="erd-file-cols">
+                  <div class="erd-file-col">— images, PDFs, any attachment</div>
+                  <div class="erd-file-col">— path referenced in <span>attachments.filepath</span></div>
+                </div>
+              </div>
+
+              <div style="margin-top:16px;padding:12px;background:rgba(255,255,255,0.7);border:1px solid #BFDBFE;border-radius:7px;">
+                <div style="font:700 9px/1 var(--sans);letter-spacing:1.2px;text-transform:uppercase;color:#1D4ED8;margin-bottom:8px;">Relationship · pages ↔ files</div>
+                <div style="font:400 10.5px/1.6 var(--sans);color:var(--text-3);">
+                  Each row in <code style="font:500 10px/1 var(--mono);background:#EFF6FF;padding:1px 4px;border-radius:3px;">pages</code> has a
+                  <code style="font:500 10px/1 var(--mono);background:#EFF6FF;padding:1px 4px;border-radius:3px;">filepath</code> column
+                  pointing to its <code style="font:500 10px/1 var(--mono);background:#EFF6FF;padding:1px 4px;border-radius:3px;">.md</code> file.
+                  SQLite holds metadata. The file holds content.
+                  Together they form a complete page.
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div><!-- /erd-storage-split -->
+
+        <!-- Relations summary -->
+        <div class="section-title">Relationships</div>
+        <div class="erd-rel-grid">
+          <div class="erd-rel-card one-many">
+            <div class="erd-rel-type">1 : N</div>
+            <div class="erd-rel-line">workspaces <span class="erd-rel-arrow">→</span> pages</div>
+            <div class="erd-rel-note">A workspace contains many pages. Deleting a workspace cascades to all its pages.</div>
+          </div>
+          <div class="erd-rel-card self">
+            <div class="erd-rel-type">Self-referential</div>
+            <div class="erd-rel-line">pages <span class="erd-rel-arrow">→</span> pages</div>
+            <div class="erd-rel-note">A page can have a parent page via <code style="font:500 10px/1 var(--mono);">parent_id</code>. Enables nested pages / subpages.</div>
+          </div>
+          <div class="erd-rel-card many-many">
+            <div class="erd-rel-type">N : M via junction</div>
+            <div class="erd-rel-line">pages <span class="erd-rel-arrow">↔</span> tags</div>
+            <div class="erd-rel-note">A page can have many tags; a tag can apply to many pages. <code style="font:500 10px/1 var(--mono);">page_tags</code> is the junction table.</div>
+          </div>
+          <div class="erd-rel-card one-one">
+            <div class="erd-rel-type">1 : 1</div>
+            <div class="erd-rel-line">pages <span class="erd-rel-arrow">→</span> databases</div>
+            <div class="erd-rel-note">A page of type <em>database</em> has one database definition that holds its column schema.</div>
+          </div>
+          <div class="erd-rel-card one-many">
+            <div class="erd-rel-type">1 : N</div>
+            <div class="erd-rel-line">databases <span class="erd-rel-arrow">→</span> database_records</div>
+            <div class="erd-rel-note">A database has many rows. Each row stores its values as JSON. Embedded in pages via <code style="font:500 10px/1 var(--mono);">{{database:id}}</code>.</div>
+          </div>
+          <div class="erd-rel-card one-many">
+            <div class="erd-rel-type">1 : N</div>
+            <div class="erd-rel-line">pages <span class="erd-rel-arrow">→</span> attachments</div>
+            <div class="erd-rel-note">A page can have many file attachments. The file lives in <code style="font:500 10px/1 var(--mono);">/uploads/</code>, the metadata in SQLite.</div>
+          </div>
+        </div>
+
+      </div><!-- /erd hidden -->
+    </div><!-- /diagram-wrap -->
+  </div><!-- /diagram-schema -->
+
 </div><!-- /page -->
 
 <script>
@@ -661,8 +1103,120 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     document.querySelectorAll('.diagram').forEach(d => d.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById('diagram-' + btn.dataset.tab).classList.add('active');
+    if (btn.dataset.tab === 'schema') requestAnimationFrame(drawERD);
   });
 });
+
+function drawERD() {
+  const svg = document.getElementById('erd-svg');
+  const canvas = document.getElementById('erd-canvas');
+  if (!svg || !canvas) return;
+  const cRect = canvas.getBoundingClientRect();
+  const ns = 'http://www.w3.org/2000/svg';
+
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+  // Arrowhead markers
+  const defs = document.createElementNS(ns, 'defs');
+  const palette = { g:'#047857', p:'#7C3AED', vp:'#6D28D9', a:'#D97706', r:'#DC2626', b:'#0369A1' };
+  Object.entries(palette).forEach(([id, fill]) => {
+    const m = document.createElementNS(ns, 'marker');
+    m.setAttribute('id','arr-'+id); m.setAttribute('markerWidth','8'); m.setAttribute('markerHeight','8');
+    m.setAttribute('refX','6'); m.setAttribute('refY','3'); m.setAttribute('orient','auto');
+    const p = document.createElementNS(ns, 'path');
+    p.setAttribute('d','M0,0 L0,6 L6,3 z'); p.setAttribute('fill',fill);
+    m.appendChild(p); defs.appendChild(m);
+  });
+  svg.appendChild(defs);
+
+  function pt(elId, side, frac) {
+    const el = document.getElementById(elId);
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    const f = (frac !== undefined) ? frac : 0.5;
+    switch(side) {
+      case 'right':  return { x: r.right  - cRect.left, y: r.top + r.height * f - cRect.top };
+      case 'left':   return { x: r.left   - cRect.left, y: r.top + r.height * f - cRect.top };
+      case 'top':    return { x: r.left + r.width  * f - cRect.left, y: r.top    - cRect.top };
+      case 'bottom': return { x: r.left + r.width  * f - cRect.left, y: r.bottom - cRect.top };
+    }
+  }
+
+  function line(d, color, markerId, dashed) {
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', d); path.setAttribute('stroke', color);
+    path.setAttribute('stroke-width', '1.5'); path.setAttribute('fill', 'none');
+    if (markerId) path.setAttribute('marker-end', 'url(#arr-'+markerId+')');
+    if (dashed) path.setAttribute('stroke-dasharray', '4 2');
+    svg.appendChild(path);
+  }
+
+  function label(x, y, text, color) {
+    const w = text.length * 6 + 10;
+    const bg = document.createElementNS(ns, 'rect');
+    bg.setAttribute('x', x-w/2); bg.setAttribute('y', y-8);
+    bg.setAttribute('width', w); bg.setAttribute('height', '14');
+    bg.setAttribute('rx', '3'); bg.setAttribute('fill', '#fff');
+    bg.setAttribute('stroke', color); bg.setAttribute('stroke-width', '1');
+    svg.appendChild(bg);
+    const t = document.createElementNS(ns, 'text');
+    t.setAttribute('x', x); t.setAttribute('y', y+2);
+    t.setAttribute('text-anchor','middle'); t.setAttribute('font-size','9');
+    t.setAttribute('font-family',"'JetBrains Mono',monospace");
+    t.setAttribute('fill', color); t.setAttribute('font-weight','600');
+    t.textContent = text; svg.appendChild(t);
+  }
+
+  function bezierH(p1, p2, color, mid, markerId) {
+    const dx = Math.abs(p2.x - p1.x) * 0.5;
+    const d = `M${p1.x},${p1.y} C${p1.x+dx},${p1.y} ${p2.x-dx},${p2.y} ${p2.x},${p2.y}`;
+    line(d, color, markerId);
+    if (mid) label(mid.x, mid.y, mid.text, color);
+  }
+
+  function bezierV(p1, p2, color, mid, markerId) {
+    const dy = Math.abs(p2.y - p1.y) * 0.5;
+    const d = `M${p1.x},${p1.y} C${p1.x},${p1.y+dy} ${p2.x},${p2.y-dy} ${p2.x},${p2.y}`;
+    line(d, color, markerId);
+    if (mid) label(mid.x, mid.y, mid.text, color);
+  }
+
+  // 1. workspaces.id → pages.workspace_id
+  const ws = pt('r-ws-id','right'), pgWs = pt('r-pg-wsid','left');
+  if (ws && pgWs) bezierH(ws, pgWs, '#047857', {x:(ws.x+pgWs.x)/2, y:ws.y-10, text:'1:N'}, 'g');
+
+  // 2. pages → databases (table level, right → left)
+  const pgR = pt('etbl-pages','right',0.12), dbL = pt('etbl-databases','left',0.35);
+  if (pgR && dbL) bezierH(pgR, dbL, '#7C3AED', {x:(pgR.x+dbL.x)/2, y:Math.min(pgR.y,dbL.y)-10, text:'1:1'}, 'p');
+
+  // 3. databases.id → database_records (vertical)
+  const dbBot = pt('etbl-databases','bottom',0.5), dbrTop = pt('etbl-dbrecords','top',0.5);
+  if (dbBot && dbrTop) bezierV(dbBot, dbrTop, '#6D28D9', {x:dbBot.x+30, y:(dbBot.y+dbrTop.y)/2, text:'1:N'}, 'vp');
+
+  // 4. pages → page_tags (vertical, bottom → top)
+  const pgBot = pt('etbl-pages','bottom',0.5), ptTop = pt('etbl-pagetags','top',0.5);
+  if (pgBot && ptTop) bezierV(pgBot, ptTop, '#D97706', {x:pgBot.x+25, y:(pgBot.y+ptTop.y)/2, text:'1:N'}, 'a');
+
+  // 5. tags.id → page_tags.tag_id (horizontal, tags left → pt right)
+  const tgL = pt('r-tg-id','left'), ptR = pt('r-pt-tgid','right');
+  if (tgL && ptR) bezierH(ptR, tgL, '#DC2626', {x:(tgL.x+ptR.x)/2, y:tgL.y-12, text:'1:N'}, 'r');
+
+  // 6. pages → attachments (left of pages → right of attachments, route around)
+  const pgL = pt('etbl-pages','left',0.80), attR = pt('etbl-attachments','right',0.25);
+  if (pgL && attR) {
+    const d = `M${pgL.x},${pgL.y} C${pgL.x-75},${pgL.y} ${attR.x+75},${attR.y} ${attR.x},${attR.y}`;
+    line(d, '#0369A1', 'b');
+    label((pgL.x+attR.x)/2-20, (pgL.y+attR.y)/2, '1:N', '#0369A1');
+  }
+
+  // 7. Self-ref: pages.id → pages.parent_id (loop on right side)
+  const pgSelfFrom = pt('r-pg-id','right'), pgSelfTo = pt('r-pg-pid','right');
+  if (pgSelfFrom && pgSelfTo) {
+    const d = `M${pgSelfFrom.x},${pgSelfFrom.y} C${pgSelfFrom.x+50},${pgSelfFrom.y} ${pgSelfTo.x+50},${pgSelfTo.y} ${pgSelfTo.x},${pgSelfTo.y}`;
+    line(d, '#D97706', 'a', true);
+    label(pgSelfFrom.x+52, (pgSelfFrom.y+pgSelfTo.y)/2, 'self', '#D97706');
+  }
+}
 </script>
 </body>
 </html>
