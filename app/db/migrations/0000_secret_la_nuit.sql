@@ -36,7 +36,7 @@ CREATE TABLE `pages` (
 	`workspace_id` text,
 	`parent_id` text,
 	`title` text NOT NULL,
-	`content` text DEFAULT '' NOT NULL,
+	`filepath` text NOT NULL,
 	`type` text DEFAULT 'note' NOT NULL,
 	`metadata` text,
 	`created_at` integer DEFAULT (unixepoch()) NOT NULL,

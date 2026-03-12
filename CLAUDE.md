@@ -18,13 +18,30 @@ Single-user, Markdown-based, runs on a home NAS via Docker.
 | 02 | **Presentation** | React Router v7 (client-side) · React 19 · TypeScript 5.9 · Tailwind CSS v4 · shadcn/ui · TipTap v3 · Zustand v5 · TanStack Query v5 |
 | 03 | **Application** | React Router v7 (server-side) · Node.js 20 · Loaders · Actions · Zod v4 · Puppeteer v24 |
 | 04 | **Data Access** | Drizzle ORM v0.45 · Drizzle Kit · better-sqlite3 v12.6 |
-| 05 | **Storage** | SQLite (`altbrain.db`) · WAL mode · FTS5 full-text search |
+| 05 | **Storage** | SQLite (`altbrain.db`) · WAL mode · FTS5 full-text search · Markdown files on disk |
+
+### Storage model — hybrid (file-centric + SQLite index)
+
+AltBrain uses a **hybrid architecture** inspired by Obsidian:
+
+- **Markdown files** are the source of truth for page content — stored as real `.md` files in `/app/notes/`
+- **SQLite** is the index and structured data store — titles, tags, metadata, databases, todos, calendars
+- Embedded database blocks in pages use a `{{database:id}}` reference syntax in the `.md` file; the actual rows live in SQLite
+
+```
+NAS /volume1/altbrain/
+├── data/altbrain.db     ← structured data (index, todos, calendars, db records)
+├── notes/               ← one .md file per page (source of truth for content)
+│   └── page-id.md
+└── uploads/             ← attachments (images, PDFs, etc.)
+```
 
 ### Database schema (7 tables)
 
 `pages` · `workspaces` · `databases` · `database_records` · `tags` · `page_tags` · `attachments`
 
-- Markdown content lives in `pages.content` (text column), not as flat files
+- `pages.filepath` — relative path to the `.md` file (e.g. `notes/page-id.md`)
+- `pages` does NOT store content — the `.md` file is the source of truth
 - Attachments stored on disk at `/app/uploads/`, path referenced in `attachments` table
 - FTS5 index on `pages` for full-text search (Cmd+K)
 - Backlinks (`[[page-name]]`) parsed on save and indexed
@@ -37,6 +54,7 @@ Browser (LAN / Tailscale)
         ├── Docker Engine
         │     └── AltBrain Container (node:20-alpine, port 3000)
         │           ├── volume: /app/data     → /volume1/altbrain/data/
+        │           ├── volume: /app/notes    → /volume1/altbrain/notes/
         │           └── volume: /app/uploads  → /volume1/altbrain/uploads/
         └── NAS Storage (persists across container updates)
 ```

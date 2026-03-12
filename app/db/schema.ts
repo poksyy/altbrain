@@ -13,7 +13,7 @@ export const pages = sqliteTable('pages', {
   workspaceId: text('workspace_id').references(() => workspaces.id, { onDelete: 'cascade' }),
   parentId: text('parent_id'),
   title: text('title').notNull(),
-  content: text('content').notNull().default(''),
+  filepath: text('filepath').notNull(), // relative path to .md file, e.g. "notes/page-id.md"
   type: text('type', { enum: ['note', 'database', 'habit', 'todo'] }).notNull().default('note'),
   metadata: text('metadata', { mode: 'json' }).$type<Record<string, any>>(),
   createdAt: integer('created_at', { mode: 'timestamp' }).notNull().default(sql`(unixepoch())`),
