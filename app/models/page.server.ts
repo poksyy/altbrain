@@ -1,15 +1,16 @@
-import { desc } from "drizzle-orm";
-import { eq } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import { db } from "~/db/client.server";
 import { pages } from "~/db/schema";
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 
+const notesPath = (filepath: string) => path.join(process.cwd(), filepath);
+
 export async function createPage(title: string) {
   const id = randomUUID();
   const filepath = `notes/${id}.md`;
-  const fullPath = path.join(process.cwd(), "app", filepath);
+  const fullPath = notesPath(filepath);
 
   await fs.mkdir(path.dirname(fullPath), { recursive: true });
   await fs.writeFile(fullPath, `# ${title}\n`);
@@ -25,8 +26,7 @@ export async function getPage(id: string) {
   const page = await db.select().from(pages).where(eq(pages.id, id)).get();
   if (!page) return null;
 
-  const fullPath = path.join(process.cwd(), "app", page.filepath);
-  const content = await fs.readFile(fullPath, "utf-8");
+  const content = await fs.readFile(notesPath(page.filepath), "utf-8");
   return { ...page, content };
 }
 
@@ -38,9 +38,7 @@ export async function updatePage(id: string, content: string) {
   const page = await db.select().from(pages).where(eq(pages.id, id)).get();
   if (!page) throw new Error("Page not found");
 
-  const fullPath = path.join(process.cwd(), "app", page.filepath);
-  await fs.writeFile(fullPath, content);
-
+  await fs.writeFile(notesPath(page.filepath), content);
   await db.update(pages).set({ updatedAt: new Date() }).where(eq(pages.id, id));
 }
 
@@ -48,7 +46,6 @@ export async function deletePage(id: string) {
   const page = await db.select().from(pages).where(eq(pages.id, id)).get();
   if (!page) throw new Error("Page not found");
 
-  const fullPath = path.join(process.cwd(), "app", page.filepath);
-  await fs.unlink(fullPath);
+  await fs.unlink(notesPath(page.filepath));
   await db.delete(pages).where(eq(pages.id, id));
 }
