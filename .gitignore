@@ -12,6 +12,9 @@
 /build/
 /dist/
 
+# Notes (user content — not versioned)
+/notes/
+
 # Database files
 /data/*.db
 /data/*.db-wal

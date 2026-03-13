@@ -16,7 +16,7 @@ export async function action({ request, params }: Route.ActionArgs) {
     await deletePage(params.pageId);
     return redirect("/app");
   } else if (intent === "update") {
-    await updatePage(params.pageId, formData.get("content") as string);
+    await updatePage(params.pageId, (formData.get("content") as string) ?? "");
     return redirect(`/app/page/${params.pageId}`);
   }
 }
