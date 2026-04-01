@@ -1,5 +1,5 @@
 import type { Route } from "./+types/page";
-import { Form, redirect, useLoaderData, useSubmit } from "react-router";
+import { redirect, useLoaderData, useSubmit } from "react-router";
 import { deletePage, getPage, updatePage } from "~/models/page.server";
 import { MoreHorizontal, Trash2 } from "lucide-react";
 import {
@@ -17,6 +17,7 @@ import {
   DialogFooter,
 } from "~/components/ui/dialog";
 import React, { useState } from "react";
+import { PageEditor } from "~/components/editor/PageEditor";
 
 export async function loader({ params }: Route.LoaderArgs) {
   const page = await getPage(params.pageId);
@@ -65,20 +66,14 @@ export default function PageRoute() {
           </DropdownMenu>
         </div>
 
-        <Form method="post" className="mt-4">
-          <input type="hidden" name="_intent" value="update" />
-          <textarea
-            name="content"
-            defaultValue={page.content}
-            className="w-full h-96 rounded border p-2 font-mono text-sm"
+        <div className="mt-4">
+          <PageEditor
+            content={page.content}
+            onSave={(content) =>
+              submit({ _intent: "update", content }, { method: "post" })
+            }
           />
-          <button
-            type="submit"
-            className="mt-2 rounded bg-amber-500 px-4 py-2 text-white hover:bg-amber-600 transition-colors duration-150"
-          >
-            Save
-          </button>
-        </Form>
+        </div>
       </div>
 
       <DialogContent>
