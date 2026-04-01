@@ -95,6 +95,9 @@ Browser (LAN / Tailscale)
 - **Explicit routes** — routes are defined in `app/routes.ts`, not auto-discovered
 - **Path alias** — `~/` maps to `./app/`
 - **Language** — code and docs in English
+- **Branch naming** — `feature/issue-N-short-description` (e.g. `feature/issue-3-tiptap-editor`)
+- **Commits** — no `Co-Authored-By` line; always explain the git commands used so the user can learn
+- **Keeping this file updated** — when the user says "update CLAUDE.md" (or similar), review what has changed in the session and update the relevant sections: phases, dependencies, schema, file paths, conventions. Then commit with: `git add CLAUDE.md && git commit -m "docs: update project context"`
 
 ---
 
