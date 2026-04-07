@@ -11,6 +11,7 @@ import {
 } from "@tiptap/extension-table";
 import TaskList from "@tiptap/extension-task-list";
 import TaskItem from "@tiptap/extension-task-item";
+import Placeholder from "@tiptap/extension-placeholder";
 import { useEffect, useRef } from "react";
 import { EditorToolbar } from "./EditorToolbar";
 import { SlashCommands } from "./slash-commands/slash-commands-extension";
@@ -35,6 +36,9 @@ export function PageEditor({ content, onSave }: PageEditorProps) {
       TaskList,
       TaskItem.configure({ nested: true }),
       SlashCommands.configure({ suggestion }),
+      Placeholder.configure({
+        placeholder: "Type / for commands...",
+      }),
     ],
     content,
     editorProps: {

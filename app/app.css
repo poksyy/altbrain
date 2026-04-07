@@ -142,3 +142,12 @@ body {
     @apply font-sans;
   }
 }
+
+/* TipTap placeholder */
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: theme(--color-gray-400);
+  pointer-events: none;
+  height: 0;
+}
