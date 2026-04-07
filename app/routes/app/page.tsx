@@ -1,6 +1,6 @@
 import type { Route } from "./+types/page";
 import { redirect, useLoaderData, useSubmit } from "react-router";
-import { deletePage, getPage, updatePage } from "~/models/page.server";
+import { deletePage, getPage, renamePage, updatePage } from "~/models/page.server";
 import { MoreHorizontal, Trash2 } from "lucide-react";
 import {
   DropdownMenu,
@@ -16,7 +16,7 @@ import {
   DialogDescription,
   DialogFooter,
 } from "~/components/ui/dialog";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { PageEditor } from "~/components/editor/PageEditor";
 
 export async function loader({ params }: Route.LoaderArgs) {
@@ -35,6 +35,10 @@ export async function action({ request, params }: Route.ActionArgs) {
   } else if (intent === "update") {
     await updatePage(params.pageId, (formData.get("content") as string) ?? "");
     return redirect(`/app/page/${params.pageId}`);
+  } else if (intent === "rename") {
+    const title = (formData.get("title") as string)?.trim();
+    if (title) await renamePage(params.pageId, title);
+    return { ok: true };
   }
 }
 
@@ -42,12 +46,43 @@ export default function PageRoute() {
   const { page } = useLoaderData<typeof loader>();
   const submit = useSubmit();
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [title, setTitle] = useState(page.title);
+  const titleRef = useRef<HTMLInputElement>(null);
+  const prevPageId = useRef(page.id);
+
+  // Reset title when navigating to a different page
+  if (prevPageId.current !== page.id) {
+    prevPageId.current = page.id;
+    setTitle(page.title);
+  }
+
+  function commitRename() {
+    const trimmed = title.trim();
+    if (trimmed && trimmed !== page.title) {
+      submit({ _intent: "rename", title: trimmed }, { method: "post" });
+    } else {
+      setTitle(page.title);
+    }
+  }
 
   return (
     <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
       <div key={page.id} className="p-8">
         <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-semibold">{page.title}</h1>
+          <input
+            ref={titleRef}
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            onBlur={commitRename}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                titleRef.current?.blur();
+              }
+            }}
+            className="text-2xl font-semibold bg-transparent border-none outline-none w-full placeholder:text-gray-300"
+            placeholder="Untitled"
+          />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button className="rounded p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition-colors duration-150">

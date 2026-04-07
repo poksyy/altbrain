@@ -42,6 +42,13 @@ export async function updatePage(id: string, content: string) {
   await db.update(pages).set({ updatedAt: new Date() }).where(eq(pages.id, id));
 }
 
+export async function renamePage(id: string, title: string) {
+  await db
+    .update(pages)
+    .set({ title, updatedAt: new Date() })
+    .where(eq(pages.id, id));
+}
+
 export async function deletePage(id: string) {
   const page = await db.select().from(pages).where(eq(pages.id, id)).get();
   if (!page) throw new Error("Page not found");
