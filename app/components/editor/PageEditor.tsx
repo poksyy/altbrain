@@ -17,13 +17,17 @@ import { EditorToolbar } from "./EditorToolbar";
 import { SlashCommands } from "./slash-commands/slash-commands-extension";
 import { suggestion } from "./slash-commands/suggestion";
 
+export type SaveStatus = "idle" | "saving" | "saved";
+
 interface PageEditorProps {
   content: string;
   onSave: (content: string) => void;
+  onSaveStatusChange?: (status: SaveStatus) => void;
 }
 
-export function PageEditor({ content, onSave }: PageEditorProps) {
+export function PageEditor({ content, onSave, onSaveStatusChange }: PageEditorProps) {
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const savedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const editor = useEditor({
     extensions: [
@@ -48,9 +52,13 @@ export function PageEditor({ content, onSave }: PageEditorProps) {
     },
     onUpdate({ editor }) {
       if (saveTimer.current) clearTimeout(saveTimer.current);
+      if (savedTimer.current) clearTimeout(savedTimer.current);
+      onSaveStatusChange?.("saving");
       saveTimer.current = setTimeout(() => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         onSave((editor.storage as any).markdown.getMarkdown());
+        onSaveStatusChange?.("saved");
+        savedTimer.current = setTimeout(() => onSaveStatusChange?.("idle"), 2000);
       }, 1000);
     },
   });
@@ -58,6 +66,7 @@ export function PageEditor({ content, onSave }: PageEditorProps) {
   useEffect(() => {
     return () => {
       if (saveTimer.current) clearTimeout(saveTimer.current);
+      if (savedTimer.current) clearTimeout(savedTimer.current);
     };
   }, []);
 

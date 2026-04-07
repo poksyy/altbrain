@@ -17,7 +17,7 @@ import {
   DialogFooter,
 } from "~/components/ui/dialog";
 import React, { useRef, useState } from "react";
-import { PageEditor } from "~/components/editor/PageEditor";
+import { PageEditor, type SaveStatus } from "~/components/editor/PageEditor";
 
 export async function loader({ params }: Route.LoaderArgs) {
   const page = await getPage(params.pageId);
@@ -46,6 +46,7 @@ export default function PageRoute() {
   const { page } = useLoaderData<typeof loader>();
   const submit = useSubmit();
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
   const [title, setTitle] = useState(page.title);
   const titleRef = useRef<HTMLInputElement>(null);
   const prevPageId = useRef(page.id);
@@ -83,6 +84,11 @@ export default function PageRoute() {
             className="text-2xl font-semibold bg-transparent border-none outline-none w-full placeholder:text-gray-300"
             placeholder="Untitled"
           />
+          {saveStatus !== "idle" && (
+            <span className="text-xs text-gray-400 shrink-0 mr-2">
+              {saveStatus === "saving" ? "Saving..." : "Saved"}
+            </span>
+          )}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button className="rounded p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition-colors duration-150">
@@ -107,6 +113,7 @@ export default function PageRoute() {
             onSave={(content) =>
               submit({ _intent: "update", content }, { method: "post" })
             }
+            onSaveStatusChange={setSaveStatus}
           />
         </div>
       </div>
