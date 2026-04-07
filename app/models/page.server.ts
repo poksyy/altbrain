@@ -39,7 +39,13 @@ export async function updatePage(id: string, content: string) {
   if (!page) throw new Error("Page not found");
 
   await fs.writeFile(notesPath(page.filepath), content);
-  await db.update(pages).set({ updatedAt: new Date() }).where(eq(pages.id, id));
+
+  // Sync first H1 in markdown → page title in DB
+  const h1Match = content.match(/^#\s+(.+)$/m);
+  const updates: Record<string, unknown> = { updatedAt: new Date() };
+  if (h1Match) updates.title = h1Match[1].trim();
+
+  await db.update(pages).set(updates).where(eq(pages.id, id));
 }
 
 export async function renamePage(id: string, title: string) {
