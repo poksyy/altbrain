@@ -30,6 +30,7 @@ export function PageEditor({ content, onSave, onSaveStatusChange }: PageEditorPr
   const savedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const editor = useEditor({
+    immediatelyRender: false,
     extensions: [
       StarterKit,
       Markdown,
