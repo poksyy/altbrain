@@ -36,11 +36,16 @@ export const SlashCommandsList = forwardRef<
     const rect = clientRect();
     if (!rect) return;
 
+    const menuHeight = Math.min(320, items.length * 44 + 8)
+    const spaceBelow = window.innerHeight - rect.bottom;
+    const fitsBelow = spaceBelow >= menuHeight + 8;
+
+
     setPosition({
-      top: rect.bottom + 4,
+      top: fitsBelow ? rect.bottom + 4 : rect.top -menuHeight - 4,
       left: rect.left,
     });
-  }, [clientRect]);
+  }, [clientRect, items.length]);
 
   const selectItem = useCallback(
     (index: number) => {
